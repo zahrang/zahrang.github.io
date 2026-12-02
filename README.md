@@ -10,6 +10,7 @@ It is plain HTML and CSS with no framework or build step. Every page links to th
 | `Projects.html` | All projects |
 | `Project1.html` | Stock Portfolio Tracker |
 | `Project2.html` | Bond Pricing & Yield Analysis |
+| `Project3.html` | Watchlist Finder (Letterboxd streaming web app) |
 | `dissertation.html` | Dissertation overview and progress |
 | `contact.html` | Contact links |
 | `GitHub_Projects.html` | Redirects to `Projects.html` (kept so old links still work) |

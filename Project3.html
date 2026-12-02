@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Watchlist Finder | Zahra Goraya</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .phone-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 260px));
+      gap: 24px;
+      justify-content: center;
+    }
+
+    .phone-row figure {
+      margin: 0;
+    }
+
+    .phone-row img {
+      border: 1px solid var(--faint);
+      border-radius: 18px;
+    }
+
+    .stack td {
+      text-align: left;
+      white-space: normal;
+    }
+
+    .stack td:first-child {
+      width: 7.5em;
+      color: var(--muted);
+    }
+
+    @media (max-width: 600px) {
+      .phone-row {
+        gap: 12px;
+      }
+    }
+  </style>
+  <script data-goatcounter="https://zahrang.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <a href="index.html">About</a>
+    <a href="Projects.html" class="active">Projects</a>
+    <a href="dissertation.html">Dissertation</a>
+    <a href="contact.html">Contact</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <h1>Watchlist Finder</h1>
+  <p class="subtitle">Python • FastAPI • Web App • API Integration • Web Scraping</p>
+
+  <div class="button-row">
+    <a class="button" href="https://watchlist-finder.onrender.com" target="_blank" rel="noopener noreferrer">Try the live app →</a>
+    <a class="button" href="https://github.com/zahrang/Letterboxd_Checker" target="_blank" rel="noopener noreferrer">View code on GitHub →</a>
+  </div>
+
+  <!-- Overview -->
+  <section>
+    <h2>Overview</h2>
+    <p>
+      Letterboxd is a social platform where film lovers log and review films and keep a watchlist of what they want to see.
+      Watchlist Finder answers a simple question: <em>which of those films can I stream tonight, on the services I already pay for?</em>
+    </p>
+    <p>
+      You enter a public Letterboxd username and pick your streaming services. The app checks every film on the watchlist and shows
+      the ones included with those subscriptions, leaving out rentals, purchases and paid add-on channels.
+      It began as a command-line tool and is now a deployed web app that installs on an iPhone like a native app.
+    </p>
+    <p class="note">
+      The live app runs on a free server, so the first visit after a quiet spell can take up to a minute while it wakes up.
+    </p>
+  </section>
+
+  <!-- Screenshots -->
+  <section>
+    <h2>Screenshots</h2>
+
+    <div class="phone-row">
+      <figure>
+        <img src="images/watchlist_iphone_search.jpg" alt="iPhone screenshot of the search page: a dark page with the headline 'What's on your watchlist that you can stream tonight?', a Letterboxd username field and a region picker.">
+        <figcaption>Search, on iPhone</figcaption>
+      </figure>
+      <figure>
+        <img src="images/watchlist_iphone_results.jpg" alt="iPhone screenshot of results: '69 films you can stream tonight', service filters, and a list of films with posters, years and service badges.">
+        <figcaption>Results, on iPhone</figcaption>
+      </figure>
+    </div>
+
+    <figure>
+      <img src="images/watchlist_desktop.jpg" alt="Desktop screenshot of results: a three-column grid of film posters, each with its title, year and the streaming services it is on.">
+      <figcaption>Results on desktop: filter by service, search titles and sort, with each film linking to its Letterboxd page</figcaption>
+    </figure>
+  </section>
+
+  <!-- How it works -->
+  <section>
+    <h2>How It Works</h2>
+    <ul>
+      <li>Scrapes every page of the user's public Letterboxd watchlist</li>
+      <li>Looks up each film's UK (or other region's) streaming providers through the TMDB API, which uses JustWatch data</li>
+      <li>Normalises provider names across sources and keeps only listings included with a subscription</li>
+      <li>Returns the matching films, with posters and links, to a mobile-first web page</li>
+    </ul>
+  </section>
+
+  <!-- Technical highlights -->
+  <section>
+    <h2>Technical Highlights</h2>
+    <ul>
+      <li><strong>Concurrent lookups:</strong> a bounded thread pool checks a 194-film watchlist in about 15–25 seconds instead of a couple of minutes</li>
+      <li><strong>Persistent cache:</strong> results are cached for 14 days in Upstash Redis, so repeat checks take a few seconds even after the free server restarts</li>
+      <li><strong>Built for a public URL:</strong> per-IP rate limiting, a cap on concurrent checks, a time budget per check and input validation</li>
+      <li><strong>Installable app (PWA):</strong> Home Screen icon, full-screen launch and an offline-capable app shell, with no App Store</li>
+      <li><strong>Shared core:</strong> the web API and the original command-line tool use the same scraper, lookup and filtering code</li>
+      <li><strong>Tested:</strong> 78 automated tests with no network calls, run on every push with GitHub Actions</li>
+    </ul>
+  </section>
+
+  <!-- Stack -->
+  <section>
+    <h2>Stack</h2>
+    <div class="table-wrap">
+      <table class="stack">
+        <tbody>
+          <tr><td>Backend</td><td>Python, FastAPI, Uvicorn, requests</td></tr>
+          <tr><td>Data</td><td>Letterboxd (scraped), TMDB watch-provider API</td></tr>
+          <tr><td>Frontend</td><td>HTML, CSS and JavaScript (no framework)</td></tr>
+          <tr><td>Cache</td><td>Upstash Redis</td></tr>
+          <tr><td>Hosting</td><td>Render</td></tr>
+          <tr><td>Testing</td><td>pytest, ruff, GitHub Actions</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- Insight -->
+  <section>
+    <h2>Key Insight</h2>
+    <p>
+      The hard part wasn't finding availability data but deciding what counts as "available". Services list rentals, purchases and
+      paid add-on channels (for example MUBI through Prime Video) alongside what's included in a subscription. Filtering these out is
+      what makes the answer trustworthy.
+    </p>
+    <p>
+      Moving from a personal script to a public web app also meant planning for other people's use: limiting requests,
+      keeping a free server responsive, and caching results so one person's check speeds up the next person's.
+    </p>
+    <p class="note">
+      Availability data from JustWatch via TMDB. This product uses the TMDB API but is not endorsed or certified by TMDB.
+      Not affiliated with Letterboxd.
+    </p>
+  </section>
+
+</div>
+
+</body>
+</html>

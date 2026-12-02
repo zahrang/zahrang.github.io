@@ -95,29 +95,27 @@
       </div>
     </article>
 
-    <!-- Letterboxd -->
+    <!-- Watchlist Finder (Letterboxd) -->
     <article class="card">
-      <h2><a href="https://github.com/zahrang/Letterboxd_Checker" target="_blank" rel="noopener noreferrer">Letterboxd Watchlist Streaming Checker</a></h2>
-      <p>A personalised tool that shows which films on a user's Letterboxd watchlist are available on their streaming subscriptions.</p>
-      <div class="tags">Python • Web Scraping • API Integration</div>
+      <h2><a href="Project3.html">Watchlist Finder</a></h2>
+      <p>A web app that shows which films on a Letterboxd watchlist are on your streaming services tonight. It installs on an iPhone like an app.</p>
+      <div class="tags">Python • FastAPI • Web App • API Integration • Web Scraping</div>
       <details>
         <summary>More details</summary>
         <p>
-          Letterboxd is a popular social platform for film lovers to track and review films.
-          This tool monitors a user's watchlist and shows which of those films are included in their streaming subscriptions,
-          making it easier to decide what to watch.
+          Letterboxd is a social platform where film lovers track and review films. Enter a public username and pick your services,
+          and the app checks every film on the watchlist, showing only those included with your subscriptions
+          (rentals, purchases and paid add-on channels are filtered out).
         </p>
         <p>
-          It scrapes the user's public Letterboxd watchlist and checks real-time streaming availability using
-          Google's "Available On" API.
-          Add-on subscriptions and rental options are filtered out, so only content included with the user's active subscriptions is shown.
-        </p>
-        <p>
-          Key features include automatic change detection (new/removed films)
-          and terminal visualisation with tables and progress bars.
+          It scrapes the watchlist, looks up availability concurrently through the TMDB API (JustWatch data), and caches results in
+          Upstash Redis. It runs as a FastAPI app on Render with rate limiting and time limits, and installs on an iPhone as a
+          progressive web app. It started as a command-line tool, which shares the same core code.
         </p>
       </details>
       <div class="button-row">
+        <a class="button" href="Project3.html">Read more →</a>
+        <a class="button" href="https://watchlist-finder.onrender.com" target="_blank" rel="noopener noreferrer">Live app →</a>
         <a class="button" href="https://github.com/zahrang/Letterboxd_Checker" target="_blank" rel="noopener noreferrer">View code on GitHub →</a>
       </div>
     </article>
