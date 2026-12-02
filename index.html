@@ -84,6 +84,11 @@
       margin-bottom: 20px;
     }
 
+    /* Four selected projects: a 2x2 grid on desktop (one column on small screens, as in style.css) */
+    .selected-work .card-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
     .selected-work .all-link {
       display: inline-block;
       margin-top: 20px;
@@ -93,6 +98,10 @@
       .hero {
         grid-template-columns: 1fr;
         gap: 40px;
+      }
+
+      .selected-work .card-grid {
+        grid-template-columns: 1fr;
       }
     }
 
@@ -164,6 +173,12 @@
     <h2>Selected work</h2>
 
     <div class="card-grid">
+      <a class="card compact" href="Project3.html">
+        <h3>Watchlist Finder</h3>
+        <p>A web app showing which films on a Letterboxd watchlist you can stream tonight.</p>
+        <span class="tags">Python • FastAPI • Web App</span>
+      </a>
+
       <a class="card compact" href="Project2.html">
         <h3>Bond Pricing &amp; Yield Analysis</h3>
         <p>Pricing bonds and measuring interest-rate risk with duration and convexity.</p>
